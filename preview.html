@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google SERP Simulator - Preview</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.85;
+        }
+
+        .form-section {
+            padding: 60px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-card h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .results-section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .results-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .results-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            padding: 12px 24px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .serp-simulation {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .google-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .google-g-blue { color: #4285f4; }
+        .google-o-red { color: #ea4335; }
+        .google-o-yellow { color: #fbbc05; }
+        .google-l-green { color: #34a853; }
+
+        .search-box {
+            padding: 12px 20px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            font-size: 1rem;
+        }
+
+        .search-meta {
+            color: #70757a;
+            font-size: 0.875rem;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .search-result {
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .result-url {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .favicon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #4285f4;
+        }
+
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: #202124;
+        }
+
+        .result-title {
+            font-size: 1.25rem;
+            color: #1a0dab;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+
+        .result-title:hover {
+            text-decoration: underline;
+        }
+
+        .result-description {
+            font-size: 0.875rem;
+            color: #4d5156;
+            line-height: 1.6;
+        }
+
+        .result-date {
+            font-size: 0.8125rem;
+            color: #70757a;
+            margin-bottom: 5px;
+        }
+
+        .user-result {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            position: relative;
+            padding: 20px 20px 20px 25px;
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .displacement-badge {
+            display: inline-block;
+            background: #34a853;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .insights-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .insights-panel h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .insight-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .insight-label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .insight-value {
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <h1 class="main-title">🔥 Google SERP Simulator</h1>
+        <p class="subtitle">See where your site will rank in 90 days</p>
+        <p class="tagline">Visualize your future success and share with your team</p>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+        <div class="form-card">
+            <h2>Predict Your Future Ranking</h2>
+            <form onsubmit="showResults(event)">
+                <div class="form-group">
+                    <label for="url">Your Website URL</label>
+                    <input type="url" id="url" placeholder="https://yourwebsite.com" value="https://mycoffeeshop.com">
+                </div>
+                <div class="form-group">
+                    <label for="keyword">Target Keyword</label>
+                    <input type="text" id="keyword" placeholder="e.g., best coffee shop" value="best coffee in downtown">
+                </div>
+                <div class="form-group">
+                    <label for="city">City / Location</label>
+                    <input type="text" id="city" placeholder="e.g., New York" value="Seattle">
+                </div>
+                <button type="submit" class="btn-primary">Generate Future SERP</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results" class="results-section" style="display: none;">
+        <div class="results-header">
+            <h2>Your Predicted SERP Position</h2>
+            <p>Predicted SERP for March 30, 2026</p>
+            <div class="action-buttons">
+                <button class="btn-secondary">📸 Take Screenshot</button>
+                <button class="btn-secondary">📤 Share Results</button>
+                <button class="btn-secondary" onclick="location.reload()">🔄 New Search</button>
+            </div>
+        </div>
+
+        <!-- Google SERP -->
+        <div class="serp-simulation">
+            <div class="google-logo">
+                <span class="google-g-blue">G</span>
+                <span class="google-o-red">o</span>
+                <span class="google-o-yellow">o</span>
+                <span class="google-g-blue">g</span>
+                <span class="google-l-green">l</span>
+                <span class="google-o-red">e</span>
+            </div>
+            <div class="search-box">best coffee in downtown Seattle</div>
+            <div class="search-meta">About 847,000,000 results (0.42 seconds)</div>
+
+            <!-- Result 1 -->
+            <div class="search-result">
+                <div class="result-url">
+                    <div class="favicon"></div>
+                    <span class="breadcrumb">wikipedia.org</span>
+                </div>
+                <div class="result-title">What is best coffee in downtown in Seattle</div>
+                <div class="result-description">Learn everything about best coffee in downtown in Seattle. Comprehensive guides, expert insights, and detailed information to help you understand.</div>
+            </div>
+
+            <!-- Result 2 -->
+            <div class="search-result">
+                <div class="result-url">
+                    <div class="favicon"></div>
+                    <span class="breadcrumb">forbes.com</span>
+                </div>
+                <div class="result-title">Expert Tips best coffee in downtown in Seattle</div>
+                <div class="result-description">Discover professional best coffee in downtown services in Seattle. Expert advice, proven strategies, and industry-leading solutions.</div>
+            </div>
+
+            <!-- YOUR RESULT - Position 3 -->
+            <div class="search-result user-result">
+                <div class="rank-badge">🎯 Position #3</div>
+                <div class="result-url">
+                    <div class="favicon"></div>
+                    <span class="breadcrumb">mycoffeeshop.com</span>
+                </div>
+                <div class="result-title">best coffee in downtown - mycoffeeshop.com</div>
+                <div class="result-date">90 days from now</div>
+                <div class="result-description">Looking for best coffee in downtown in Seattle? Visit mycoffeeshop.com for the best results and solutions. Trusted by thousands of customers.</div>
+                <div class="displacement-badge">⬆️ Outranking 7 competitors</div>
+            </div>
+
+            <!-- Result 4 -->
+            <div class="search-result">
+                <div class="result-url">
+                    <div class="favicon"></div>
+                    <span class="breadcrumb">amazon.com</span>
+                </div>
+                <div class="result-title">Shop best coffee in downtown in Seattle</div>
+                <div class="result-description">Shop the best best coffee in downtown in Seattle. Free shipping, great prices, and thousands of satisfied customers. Order today!</div>
+            </div>
+
+            <!-- Result 5 -->
+            <div class="search-result">
+                <div class="result-url">
+                    <div class="favicon"></div>
+                    <span class="breadcrumb">reddit.com</span>
+                </div>
+                <div class="result-title">Discussion: best coffee in downtown in Seattle</div>
+                <div class="result-description">Join the discussion about best coffee in downtown in Seattle. Real experiences, honest reviews, and community recommendations.</div>
+            </div>
+        </div>
+
+        <!-- Insights -->
+        <div class="insights-panel">
+            <h3>🎯 Ranking Insights</h3>
+            <div class="insight-item">
+                <div class="insight-label">Predicted Position</div>
+                <div class="insight-value">#3 on Google</div>
+            </div>
+            <div class="insight-item">
+                <div class="insight-label">Estimated Monthly Searches</div>
+                <div class="insight-value">35,421 searches</div>
+            </div>
+            <div class="insight-item">
+                <div class="insight-label">Expected Click-Through Rate</div>
+                <div class="insight-value">11.0%</div>
+            </div>
+            <div class="insight-item">
+                <div class="insight-label">Projected Monthly Traffic</div>
+                <div class="insight-value">116,829 visitors</div>
+            </div>
+            <div class="insight-item">
+                <div class="insight-label">Estimated Conversions (2.3% CVR)</div>
+                <div class="insight-value">2,687 conversions/month</div>
+            </div>
+            <div class="insight-item">
+                <div class="insight-label">Keyword Difficulty</div>
+                <div class="insight-value">High Competition</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>🚀 Built for SEO enthusiasts who dream big</p>
+        <p class="disclaimer">This is a simulation tool for educational and motivational purposes. Actual ranking results may vary.</p>
+    </footer>
+
+    <script>
+        function showResults(e) {
+            e.preventDefault();
+            document.getElementById('results').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
