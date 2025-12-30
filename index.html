@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google SERP Simulator - Future Rank Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="main-title">🔥 Google SERP Simulator</h1>
+            <p class="subtitle">See where your site will rank in 90 days</p>
+            <p class="tagline">Visualize your future success and share with your team</p>
+        </div>
+    </div>
+
+    <!-- Input Form Section -->
+    <div class="form-section">
+        <div class="container">
+            <div class="form-card">
+                <h2>Predict Your Future Ranking</h2>
+                <form id="serpForm">
+                    <div class="form-group">
+                        <label for="url">Your Website URL</label>
+                        <input
+                            type="url"
+                            id="url"
+                            placeholder="https://yourwebsite.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keyword">Target Keyword</label>
+                        <input
+                            type="text"
+                            id="keyword"
+                            placeholder="e.g., best coffee shop"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City / Location</label>
+                        <input
+                            type="text"
+                            id="city"
+                            placeholder="e.g., New York"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        Generate Future SERP
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="results-section" style="display: none;">
+        <div class="container">
+            <div class="results-header">
+                <h2>Your Predicted SERP Position</h2>
+                <p id="futureDate"></p>
+                <div class="action-buttons">
+                    <button id="screenshotBtn" class="btn-secondary">📸 Take Screenshot</button>
+                    <button id="shareBtn" class="btn-secondary">📤 Share Results</button>
+                    <button id="newSearchBtn" class="btn-secondary">🔄 New Search</button>
+                </div>
+            </div>
+
+            <!-- Google SERP Simulation -->
+            <div id="serpSimulation" class="serp-simulation">
+                <div class="google-header">
+                    <div class="google-logo">
+                        <span class="google-g-blue">G</span>
+                        <span class="google-o-red">o</span>
+                        <span class="google-o-yellow">o</span>
+                        <span class="google-g-blue">g</span>
+                        <span class="google-l-green">l</span>
+                        <span class="google-e-red">e</span>
+                    </div>
+                    <div class="search-box">
+                        <span id="searchQuery"></span>
+                    </div>
+                    <div class="search-meta">
+                        <span id="resultCount">About 847,000,000 results (0.42 seconds)</span>
+                    </div>
+                </div>
+
+                <div id="searchResults" class="search-results">
+                    <!-- Results will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <!-- Insights Panel -->
+            <div class="insights-panel">
+                <h3>🎯 Ranking Insights</h3>
+                <div id="insights">
+                    <!-- Insights will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>🚀 Built for SEO enthusiasts who dream big</p>
+            <p class="disclaimer">This is a simulation tool for educational and motivational purposes. Actual ranking results may vary.</p>
+        </div>
+    </footer>
+
+    <!-- Hidden canvas for screenshot -->
+    <canvas id="screenshotCanvas" style="display: none;"></canvas>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
